@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vagus Nerve Daily &middot; 迷走神經文獻日報 &middot; 2026年12月26日</title>
+<meta name="description" content="2026年12月26日 迷走神經文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .link-banner { margin-top: 16px; animation: fadeUp 0.5s ease 0.4s both; }
+  .link-card { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .link-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .link-icon { font-size: 28px; flex-shrink: 0; }
+  .link-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .link-desc { font-size: 12px; color: var(--muted); }
+  .link-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🫀</div>
+    <div class="header-text">
+      <h1>Vagus Nerve Daily &middot; 迷走神經文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月26日（週六）</span>
+        <span class="badge badge-count">📊 19 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於「迷走神經」與「腸腦軸」的跨領域研究，特別是針對自律神經調節、慢性疼痛、情緒障礙及代謝健康的生物電子醫學與微生物代謝機制，體現出精準神經調節與腸道代謝在臨床應用上的新趨勢。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#1</span>
+        <span class="emoji-icon">🏃</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>Exercise-induced resting bradycardia involves a lactate-responsive oxytocinergic circuit in caudal hypothalamic paraventricular nucleus.</h3>
+      <p class="journal-source">Neurochemistry international &middot; Exercise-induced resting bradycardia involves a lactate-responsive oxytocinergic circuit in caudal hypothalamic paraventricular nucleus.</p>
+      <p>發現運動誘發的安靜心跳透過下丘腦後外側顆粒核的乳酸感受性催產素神經迴路，揭示了體活動如何透過迷走神經與心臟自律調節的分子機制。</p>
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">研究對象：動物模型</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">運動刺激</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組：無運動組</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主要結果：證實安靜心跳機制涉及催產素與乳酸感應通路</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">迷走神經刺激</span><span class="tag">心率變異度</span><span class="tag">運動與恢復</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43240866/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#2</span>
+        <span class="emoji-icon">💤</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>Acupuncture for Improving Autonomic Nervous Function and Sleep Quality in Patients with Insomnia Disorder: A Systematic Review and Meta-Analysis.</h3>
+      <p class="journal-source">Complementary therapies in medicine &middot; Acupuncture for Improving Autonomic Nervous Function and Sleep Quality in Patients with Insomnia Disorder: A Systematic Review and Meta-Analysis.</p>
+      <p>透過系統性評估與Meta分析證實針刺治療顯著改善失眠患者的自律神經功能與睡眠品質，顯示出作為非藥物介入的臨床價值。</p>
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">失眠障礙患者</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">針刺治療</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">常規治療或假治療對照</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主要結果：顯著改善自律神經功能與睡眠品質指標</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">迷走神經刺激</span><span class="tag">心率變異度</span><span class="tag">睡眠</span><span class="tag">自律神經失調</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43240722/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#3</span>
+        <span class="emoji-icon">🔬</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>Are the Effects of Auricular Vagus Nerve Stimulation on Anxiety and Depression Associated with Gastrointestinal Symptom Improvement in Disorders of Gut-Brain Interaction? A Systematic Review and Meta-Analysis.</h3>
+      <p class="journal-source">European journal of investigation in health, psychology and education &middot; Are the Effects of Auricular Vagus Nerve Stimulation on Anxiety and Depression Associated with Gastrointestinal Symptom Improvement in Disorders of Gut-Brain Interaction? A Systematic Review and Meta-Analysis.</p>
+      <p>系統性評估迷走神經耳部刺激治療於腸胃道功能性疾病患者的焦慮與憂鬱症狀改善，並發現其效果與腸胃症狀改善顯著相關。</p>
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">腸胃道功能性疾病患者(如IBS、功能性消化不良)</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">耳部迷走神經刺激</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組：假刺激或常規治療</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主要結果：焦慮、憂鬱症狀改善與腸胃症狀改善顯著相關</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">迷走神經刺激</span><span class="tag">焦慮症</span><span class="tag">憂鬱症</span><span class="tag">腸腦軸</span><span class="tag">功能性腸胃疾病</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43238118/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#4</span>
+        <span class="emoji-icon">🌶️</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>From Population Evidence to Mechanistic Insights: Dietary Capsaicin Intake Is Associated With Reduced Generalized Anxiety Disorder via a TRPV1-Modulated Gut-Brain Pathway.</h3>
+      <p class="journal-source">MedComm &middot; From Population Evidence to Mechanistic Insights: Dietary Capsaicin Intake Is Associated With Reduced Generalized Anxiety Disorder via a TRPV1-Modulated Gut-Brain Pathway.</p>
+      <p>發現膳食辣椒素攝取透過TRPV1調節腦腸軸，與廣泛性焦慮症風險降低相關，揭示了飲食成分對情緒調節的分子機制。</p>
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">一般人口</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">膳食辣椒素攝取</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">低攝取或對照組</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主要結果：辣椒素透過TRPV1調節腦腸軸，降低廣泛性焦慮症風險</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">腸腦軸</span><span class="tag">焦慮症</span><span class="tag">微生態</span><span class="tag">營養與代謝</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43236855/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#5</span>
+        <span class="emoji-icon">⚡</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>Stimulate to Relieve: Harnessing Bioelectronic Medicine in Osteoarthritis through Vagus Nerve Stimulation.</h3>
+      <p class="journal-source">Osteoarthritis and Cartilage &middot; Stimulate to Relieve: Harnessing Bioelectronic Medicine in Osteoarthritis through Vagus Nerve Stimulation.</p>
+      <p>探討透過迷走神經刺激作為生物電子醫學介入治療骨關節炎的潛力，證實其透過抗炎機制緩解疼痛與改善功能。</p>
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">骨關節炎患者</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">迷走神經刺激</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組：無刺激或標準治療</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主要結果：透過抗炎機制緩解疼痛與改善功能</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">迷走神經刺激</span><span class="tag">慢性疼痛</span><span class="tag">抗炎</span><span class="tag">生物電子醫學</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43234263/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#6</span>
+        <span class="emoji-icon">🔊</span>
+        <span class="utility-mid">中實用性</span>
+      </div>
+      <h3>Noninvasive acoustic vagus nerve stimulation modulates Emotion-Related brain networks.</h3>
+      <p class="journal-source">Ultrasonics &middot; Noninvasive acoustic vagus nerve stimulation modulates Emotion-Related brain networks.</p>
+      <p>證實聲波非侵入性迷走神經刺激能調節情緒相關腦網絡，為情緒調節障礙提供新的非侵入性調節選項。</p>
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">研究對象：健康志願者或情緒相關研究群體</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">聲波非侵入性迷走神經刺激</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">假刺激或 baseline</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主要結果：調節情緒相關腦網絡活動</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">迷走神經刺激</span><span class="tag">情緒調節</span><span class="tag">腦網絡</span><span class="tag">非侵入性</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42715660/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#7</span>
+        <span class="emoji-icon">🧠</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>Effects of transcutaneous cervical vagus nerve stimulation on autonomic function in posttraumatic stress disorder and opioid use disorder.</h3>
+      <p class="journal-source">Stress (Amsterdam, Netherlands) &middot; Effects of transcutaneous cervical vagus nerve stimulation on autonomic function in posttraumatic stress disorder and opioid use disorder.</p>
+      <p>探討經皮頸部迷走神經刺激於PTSD與阿片使用障礙患者自律神經功能的影響，顯示出改善自律神經調節的潛力。</p>
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">PTSD與阿片使用障礙患者</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">經皮頸部迷走神經刺激</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照組：假刺激或常規治療</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主要結果：改善自律神經功能</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">迷走神經刺激</span><span class="tag">PTSD</span><span class="tag">創傷</span><span class="tag">自律神經失調</span><span class="tag">成癮</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42698268/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div>
+    <div class="news-card featured">
+      <div class="card-header">
+        <span class="rank-badge">#8</span>
+        <span class="emoji-icon">🧠</span>
+        <span class="utility-high">高實用性</span>
+      </div>
+      <h3>Heart Rate Variability and Cognitive Performance in Nonclinical Adults: A Narrative Review of Resting Measures, Task Reactivity, and Recovery.</h3>
+      <p class="journal-source">Cureus &middot; Heart Rate Variability and Cognitive Performance in Nonclinical Adults: A Narrative Review of Resting Measures, Task Reactivity, and Recovery.</p>
+      <p>綜述心率變異度與認知表現之間的關係，探討安靜狀態、任務反應與復歸過程中自律神經調節的認知意義。</p>
+      <div class="pico-grid">
+        <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">非臨床成年人</span></div>
+        <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">心率變異度量測與分析</span></div>
+        <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同層級HRV表現群體比較</span></div>
+        <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">主要結果：HRV與認知表現、精神疲勞恢復呈顯著相關</span></div>
+      </div>
+      <div class="card-footer">
+        <span class="tag">心率變異度</span><span class="tag">認知功能</span><span class="tag">精神疲勞</span><span class="tag">自律神經調節</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43217529/" target="_blank">閱讀原文 →</a>
+      </div>
+    </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🦠</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>Correlation Between Chemosensory Dysfunction and Autonomic Symptoms in a Large Cohort of Post-Acute COVID Syndrome Patients.</h3>
+      <p class="journal-source">The Annals of otology, rhinology, and laryngology</p>
+      <p>Post-Acute COVID Syndrome患者化學感官功能障礙與自律神經症狀相關性研究，揭示了長COVID的自律神經病變特徵。</p>
+      <div class="card-footer">
+        <span class="tag">迷走神經刺激</span><span class="tag">自律神經失調</span><span class="tag">Post-Acute COVID Syndrome</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43237155/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🍽️</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>Impact of nutrient-gut-brain axis on eating behavior in obesity.</h3>
+      <p class="journal-source">Chinese medical journal</p>
+      <p>探討營養-腦腸軸對肥胖患者飲食行為的影響，涉及氨基酸、葡萄糖與脂質感應機制。</p>
+      <div class="card-footer">
+        <span class="tag">腸腦軸</span><span class="tag">肥胖與食慾</span><span class="tag">迷走神經刺激</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43241279/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🧫</span>
+        <span class="utility-high utility-sm">高</span>
+      </div>
+      <h3>A systematic review and meta-analysis of the therapeutic role of short-chain fatty acids in modulating depression: bridging the gut-brain axis.</h3>
+      <p class="journal-source">Brain, behavior, and immunity</p>
+      <p>系統性評估短鏈脂肪酸在調節憂鬱症中的治療作用，確認其透過腦腸軸調節免疫與代謝的潛力。</p>
+      <div class="card-footer">
+        <span class="tag">腸腦軸</span><span class="tag">微生態</span><span class="tag">憂鬱症</span><span class="tag">短鏈脂肪酸</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42674291/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🏥</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>Long-term effects of gastric bypass on energy and glucose homeostasis and related hormonal pathways: a pilot study from an 8-year observational follow-up of the surgical arm of an RCT.</h3>
+      <p class="journal-source">Endocrine</p>
+      <p>8年觀察追蹤研究顯示 Roux-en-Y胃繞道手術對能量與葡萄糖穩態及相關激素通路有長期影響，並觀察到心率變異度變化。</p>
+      <div class="card-footer">
+        <span class="tag">心率變異度</span><span class="tag">代謝健康</span><span class="tag">肥胖與食慾</span><span class="tag">HPA-axis</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43226878/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">📊</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>Heart Rate Variability associated with cardiometabolic risk factors in Ghanaian adults with hypertension: A quantile regression analysis.</h3>
+      <p class="journal-source">Clinical and experimental hypertension (New York, N.Y. : 1993)</p>
+      <p>在加納成年人中分析心率變異度與心代謝風險因子的關聯，透�quantile regression揭示了不同風險層級下的HRV變化模式。</p>
+      <div class="card-footer">
+        <span class="tag">心率變異度</span><span class="tag">高血壓</span><span class="tag">心代謝風險</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43033111/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">📝</span>
+        <span class="utility-low utility-sm">低</span>
+      </div>
+      <h3>PPG-based phasic and tonic cardiac indicators in the concealed information test: Feasibility, analysis window, and incremental validity.</h3>
+      <p class="journal-source">International journal of psychophysiology : official journal of the International Organization of Psychophysiology</p>
+      <p>探討光容揚波基的相位與 tonic 心跳指標在隱藏資訊測試中的可行性與效度，涉及心率變異度與心理測定。</p>
+      <div class="card-footer">
+        <span class="tag">心率變異度</span><span class="tag">心理測定</span><span class="tag">偵測技術</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43211738/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🔊</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>Noninvasive acoustic vagus nerve stimulation modulates Emotion-Related brain networks.</h3>
+      <p class="journal-source">Ultrasonics</p>
+      <p>重複條目，見 top_picks rank 6</p>
+      <div class="card-footer">
+        <span class="tag">迷走神經刺激</span><span class="tag">情緒調節</span><span class="tag">腦網絡</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42715660/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🧠</span>
+        <span class="utility-low utility-sm">低</span>
+      </div>
+      <h3>Associations between vascular regulation and affective symptoms in cerebral small vessel disease.</h3>
+      <p class="journal-source">Stroke and vascular neurology</p>
+      <p>腦小血管疾病中血管調節與情感症狀的關聯研究，涉及血流速度與腦血管功能。</p>
+      <div class="card-footer">
+        <span class="tag">心血管</span><span class="tag">情感症狀</span><span class="tag">腦小血管疾病</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42971589/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">⚠️</span>
+        <span class="utility-high utility-sm">高</span>
+      </div>
+      <h3>A two-stage diagnostic classification framework integrating heart rate variability and clinical features to identify recent suicide-related status in psychiatric inpatients.</h3>
+      <p class="journal-source">Journal of affective disorders</p>
+      <p>整合心率變異度與臨床特徵的兩段式分類框架，用於識別精神病患者的自殺相關狀態。</p>
+      <div class="card-footer">
+        <span class="tag">心率變異度</span><span class="tag">風險分層</span><span class="tag">自殺風險</span><span class="tag">精神病患者</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42843470/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🎓</span>
+        <span class="utility-mid utility-sm">中</span>
+      </div>
+      <h3>Physical exercise and mind-body interventions for psychological well-being and cognitive function in university students: A three-arm randomized controlled trial (YoungFitT).</h3>
+      <p class="journal-source">Acta psychologica</p>
+      <p>大學生三群隨機對照試驗比較體能訓練與身心介入對心理福祉與認知功能的影響。</p>
+      <div class="card-footer">
+        <span class="tag">運動與恢復</span><span class="tag">正念冥想</span><span class="tag">認知功能</span><span class="tag">心理福祉</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43227679/" target="_blank">PubMed →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="card-header-row">
+        <span class="emoji-sm">🧬</span>
+        <span class="utility-high utility-sm">高</span>
+      </div>
+      <h3>Study protocol: An exploratory multicenter randomized controlled trial of auricular vagal neuromodulation therapy (aVNT) for improving emotion regulation, executive functions, hyperphagia, and quality of life in Prader-Willi Syndrome (STIM-PRADER).</h3>
+      <p class="journal-source">Journal of psychiatric research</p>
+      <p>Prader-Willi Syndrome患者 auricular vagal neuromodulation therapy 之探索性多中心隨機對照試驗方案，旨在改善情緒調節、執行功能、過度進食與生活品質。</p>
+      <div class="card-footer">
+        <span class="tag">迷走神經刺激</span><span class="tag">情緒調節</span><span class="tag">執行功能</span><span class="tag">Prader-Willi Syndrome</span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/43233685/" target="_blank">PubMed →</a>
+      </div>
+    </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div><div class="topic-row">
+      <span class="topic-name">迷走神經刺激</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+      <span class="topic-count">14</span>
+    </div><div class="topic-row">
+      <span class="topic-name">心率變異度</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:86%"></div></div>
+      <span class="topic-count">12</span>
+    </div><div class="topic-row">
+      <span class="topic-name">腸腦軸</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:71%"></div></div>
+      <span class="topic-count">10</span>
+    </div><div class="topic-row">
+      <span class="topic-name">抗炎</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:50%"></div></div>
+      <span class="topic-count">7</span>
+    </div><div class="topic-row">
+      <span class="topic-name">憂鬱症</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:43%"></div></div>
+      <span class="topic-count">6</span>
+    </div><div class="topic-row">
+      <span class="topic-name">焦慮症</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:36%"></div></div>
+      <span class="topic-count">5</span>
+    </div><div class="topic-row">
+      <span class="topic-name">PTSD</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:21%"></div></div>
+      <span class="topic-count">3</span>
+    </div><div class="topic-row">
+      <span class="topic-name">慢性疼痛</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:29%"></div></div>
+      <span class="topic-count">4</span>
+    </div><div class="topic-row">
+      <span class="topic-name">微生態</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:29%"></div></div>
+      <span class="topic-count">4</span>
+    </div><div class="topic-row">
+      <span class="topic-name">代謝健康</span>
+      <div class="topic-bar-bg"><div class="topic-bar" style="width:29%"></div></div>
+      <span class="topic-count">4</span>
+    </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">迷走神經</span><span class="keyword">腸腦軸</span><span class="keyword">心率變異度</span><span class="keyword">自律神經調節</span><span class="keyword">生物電子醫學</span><span class="keyword">慢性疼痛</span><span class="keyword">情緒障礙</span><span class="keyword">焦慮症</span><span class="keyword">PTSD</span><span class="keyword">微生態</span><span class="keyword">抗炎</span><span class="keyword">代謝健康</span></div></div>
+
+  <div class="link-banner">
+    <a href="https://www.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">🏥</span>
+      <div><span class="link-name">李政洋身心診所首頁</span></div>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner" style="margin-top:12px">
+    <a href="https://blog.leepsyclinic.com/" class="link-card" target="_blank">
+      <span class="link-icon">📬</span>
+      <div><span class="link-name">訂閱電子報</span><br/><span class="link-desc">收到最新的身心醫學知識</span></div>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+  <div class="link-banner" style="margin-top:12px">
+    <a href="https://buymeacoffee.com/CYlee" class="link-card" target="_blank">
+      <span class="link-icon">☕</span>
+      <div><span class="link-name">Buy Me a Coffee</span><br/><span class="link-desc">支持迷走神經文獻日報持續運作</span></div>
+      <span class="link-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/vagus-nerve">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
